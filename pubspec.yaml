@@ -1,0 +1,53 @@
+name: voltix
+description: "Interactive engineering mathematics laboratory."
+
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bloc: ^9.2.1
+  get_it: ^9.3.0
+  flutter_bloc: ^9.1.1
+  flutter_math_fork: ^0.7.4
+  freezed_annotation: ^3.1.0
+  cached_network_image: ^4.0.4
+  loading_animation_widget: ^1.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  build_runner: ^2.17.1
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/launcher.png"
+  adaptive_icon_background: "#080B0F"
+  adaptive_icon_foreground: "assets/images/launcher.png"
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/images/launcher.png"
+    background_color: "#080B0F"
+    theme_color: "#080B0F"
+  windows:
+    generate: true
+    image_path: "assets/images/launcher.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/images/launcher.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
