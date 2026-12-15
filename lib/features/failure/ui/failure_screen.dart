@@ -9,14 +9,35 @@ class FailureScreen extends StatelessWidget {
   final void Function()? onRetry;
   final String? message, retryButtonText;
 
-  const FailureScreen({this.onRetry, this.message, required this.title, this.retryButtonText, super.key});
+  const FailureScreen({
+    this.onRetry,
+    this.message,
+    required this.title,
+    this.retryButtonText,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ResponsiveLayout(
-      mobile: MobileFailureView(title: title, message: message ?? "Something Went Wrong", onRetry: onRetry, retryButtonText: retryButtonText),
-      tablet: TabletFailureView(title: title, message: message ?? "Something Went Wrong", onRetry: onRetry, retryButtonText: retryButtonText),
-      desktop: DesktopFailureView(title: title, message: message ?? "Something Went Wrong", onRetry: onRetry, retryButtonText: retryButtonText),
+      mobile: MobileFailureView(
+        title: title,
+        message: message ?? "Something Went Wrong",
+        onRetry: onRetry,
+        retryButtonText: retryButtonText,
+      ),
+      tablet: TabletFailureView(
+        title: title,
+        message: message ?? "Something Went Wrong",
+        onRetry: onRetry,
+        retryButtonText: retryButtonText,
+      ),
+      desktop: DesktopFailureView(
+        title: title,
+        message: message ?? "Something Went Wrong",
+        onRetry: onRetry,
+        retryButtonText: retryButtonText,
+      ),
     );
   }
 }

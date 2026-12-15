@@ -14,7 +14,9 @@ class CategoryWidget extends StatelessWidget {
 
     return Expanded(
       child: InkWell(
-        onTap: () => Navigator.of(context).pushNamed(category.route, arguments: category),
+        onTap: () =>
+            Navigator.of(context)
+                .pushNamed(category.route, arguments: category),
         borderRadius: .circular(20),
         child: Container(
           padding: .all(16),
@@ -36,7 +38,12 @@ class CategoryWidget extends StatelessWidget {
                 child: Icon(category.icon, color: category.accent, size: 22),
               ),
               12.vGap,
-              Text(category.title, maxLines: 2, overflow: .ellipsis, style: theme.textTheme.titleMedium),
+              Text(
+                category.title,
+                maxLines: 2,
+                overflow: .ellipsis,
+                style: theme.textTheme.titleMedium,
+              ),
               4.vGap,
               Text(category.subTitle),
             ],

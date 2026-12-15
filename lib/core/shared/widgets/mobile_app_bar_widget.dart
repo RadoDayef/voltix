@@ -8,7 +8,15 @@ class MobileAppBarWidget extends StatelessWidget {
   final Widget? leading, trailing, tabBar;
   final Gradient? titleGradient;
 
-  const MobileAppBarWidget({this.tabBar, this.leading, this.trailing, this.subTitle, this.titleGradient, required this.title, super.key});
+  const MobileAppBarWidget({
+    this.tabBar,
+    this.leading,
+    this.trailing,
+    this.subTitle,
+    this.titleGradient,
+    required this.title,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +36,24 @@ class MobileAppBarWidget extends StatelessWidget {
                     Text(title, style: theme.textTheme.titleMedium)
                   else
                     ShaderMask(
-                      shaderCallback: (bounds) => titleGradient!.createShader(bounds),
-                      child: Text(title, style: theme.textTheme.titleMedium!.copyWith(color: Colors.white)),
+                      shaderCallback: (bounds) =>
+                          titleGradient!.createShader(bounds),
+                      child: Text(
+                        title,
+                        style: theme.textTheme.titleMedium!.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   subTitle == null ? 0.squareGap : context.responsive(4).vGap,
-                  subTitle == null ? 0.squareGap : Text(subTitle!, maxLines: 1, overflow: .ellipsis, style: theme.textTheme.bodyMedium),
+                  subTitle == null
+                      ? 0.squareGap
+                      : Text(
+                          subTitle!,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: theme.textTheme.bodyMedium,
+                        ),
                 ],
               ),
             ),

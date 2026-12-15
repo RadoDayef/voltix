@@ -14,9 +14,14 @@ class MathLabRepo {
     } else {
       try {
         await Future.delayed(2.sec);
-        final result = MathLabRepo.gamma(m) * MathLabRepo.gamma(n) / MathLabRepo.gamma(m + n);
+        final result =
+            MathLabRepo.gamma(m) *
+            MathLabRepo.gamma(n) /
+            MathLabRepo.gamma(m + n);
         if (!result.isFinite) {
-          return ApiResult.failure("The result is outside the supported range.");
+          return ApiResult.failure(
+            "The result is outside the supported range.",
+          );
         } else {
           return ApiResult.success(result);
         }
@@ -37,7 +42,9 @@ class MathLabRepo {
         await Future.delayed(2.sec);
         final result = gamma(value);
         if (!result.isFinite) {
-          return ApiResult.failure("The result is outside the supported range.");
+          return ApiResult.failure(
+            "The result is outside the supported range.",
+          );
         } else {
           return ApiResult.success(result);
         }
@@ -59,7 +66,16 @@ class MathLabRepo {
   }
 
   static double gamma(double n) {
-    const coefficients = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    const coefficients = [
+      676.5203681218851,
+      -1259.1392167224028,
+      771.32342877765313,
+      -176.61502916214059,
+      12.507343278686905,
+      -0.13857109526572012,
+      9.9843695780195716e-6,
+      1.5056327351493116e-7,
+    ];
     if (n <= 0 && n == n.truncateToDouble()) {
       return double.nan;
     }
@@ -76,6 +92,9 @@ class MathLabRepo {
       x += coefficients[i] / (n + i + 1);
     }
     final t = n + coefficients.length - 0.5;
-    return math.sqrt(2 * math.pi) * math.pow(t, n + 0.5).toDouble() * math.exp(-t) * x;
+    return math.sqrt(2 * math.pi) *
+        math.pow(t, n + 0.5).toDouble() *
+        math.exp(-t) *
+        x;
   }
 }

@@ -33,20 +33,40 @@ class MobileRealityCheckView extends StatelessWidget {
                   onTap: Navigator.of(context).pop,
                   child: GradientIconWidget(Icons.arrow_back_ios_new),
                 ),
-                trailing: IconButton(tooltip: "Reset", onPressed: cubit.reset, icon: GradientIconWidget(Icons.restart_alt_rounded)),
+                trailing: IconButton(
+                  tooltip: "Reset",
+                  onPressed: cubit.reset,
+                  icon: GradientIconWidget(Icons.restart_alt_rounded),
+                ),
               ),
               Expanded(
                 child: BlocBuilder<RealityCheckCubit, RealityCheckState>(
                   builder: (context, state) {
                     return ListView(
                       children: [
-                        ProductCardWidget(product: state.first, onLike: () => cubit.voteFirst(like: true), onDislike: () => cubit.voteFirst(like: false)),
+                        ProductCardWidget(
+                          product: state.first,
+                          onLike: () => cubit.voteFirst(like: true),
+                          onDislike: () => cubit.voteFirst(like: false),
+                        ),
                         context.responsive(12).vGap,
-                        ProductCardWidget(product: state.second, onLike: () => cubit.voteSecond(like: true), onDislike: () => cubit.voteSecond(like: false)),
+                        ProductCardWidget(
+                          product: state.second,
+                          onLike: () => cubit.voteSecond(like: true),
+                          onDislike: () => cubit.voteSecond(like: false),
+                        ),
                         context.responsive(12).vGap,
-                        VerdictCardWidget(first: state.first, second: state.second, probabilityFirst: state.probabilityFirst, verdict: state.verdict),
+                        VerdictCardWidget(
+                          first: state.first,
+                          second: state.second,
+                          probabilityFirst: state.probabilityFirst,
+                          verdict: state.verdict,
+                        ),
                         context.responsive(12).vGap,
-                        CurveCardWidget(first: state.first, second: state.second),
+                        CurveCardWidget(
+                          first: state.first,
+                          second: state.second,
+                        ),
                       ],
                     );
                   },

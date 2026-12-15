@@ -25,7 +25,10 @@ class AppRouter {
     switch (AppRoutes.fromRoute(settings.name)) {
       case AppRoutes.splash:
         return MaterialPageRoute(
-          builder: (context) => BlocProvider(create: (context) => Injection.getIt<SplashCubit>(), child: SplashScreen()),
+          builder: (context) => BlocProvider(
+            create: (context) => Injection.getIt<SplashCubit>(),
+            child: SplashScreen(),
+          ),
         );
       case AppRoutes.home:
         return MaterialPageRoute(builder: (context) => HomeScreen());
@@ -35,8 +38,14 @@ class AppRouter {
           builder: (context) => MultiBlocProvider(
             providers: [
               BlocProvider(create: (context) => Injection.getIt<TabBarCubit>()),
-              BlocProvider(create: (context) => Injection.getIt<MathLabBetaCalculatorCubit>()),
-              BlocProvider(create: (context) => Injection.getIt<MathLabGammaCalculatorCubit>()),
+              BlocProvider(
+                create: (context) =>
+                    Injection.getIt<MathLabBetaCalculatorCubit>(),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    Injection.getIt<MathLabGammaCalculatorCubit>(),
+              ),
             ],
             child: MathLabScreen(category),
           ),
@@ -47,7 +56,9 @@ class AppRouter {
           builder: (context) => MultiBlocProvider(
             providers: [
               BlocProvider(create: (context) => Injection.getIt<TabBarCubit>()),
-              BlocProvider(create: (context) => Injection.getIt<RealityCheckCubit>()),
+              BlocProvider(
+                create: (context) => Injection.getIt<RealityCheckCubit>(),
+              ),
             ],
             child: RealityCheckScreen(category),
           ),
@@ -62,7 +73,10 @@ class AppRouter {
         );
       default:
         return MaterialPageRoute(
-          builder: (context) => FailureScreen(title: "Screen Not Found", message: "The screen you tried to access doesn't exist"),
+          builder: (context) => FailureScreen(
+            title: "Screen Not Found",
+            message: "The screen you tried to access doesn't exist",
+          ),
         );
     }
   }

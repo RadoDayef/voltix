@@ -36,7 +36,11 @@ class MobileDeadlineCheckView extends StatelessWidget {
                   onTap: Navigator.of(context).pop,
                   child: GradientIconWidget(Icons.arrow_back_ios_new),
                 ),
-                trailing: IconButton(tooltip: "Reset", onPressed: cubit.reset, icon: GradientIconWidget(Icons.restart_alt_rounded)),
+                trailing: IconButton(
+                  tooltip: "Reset",
+                  onPressed: cubit.reset,
+                  icon: GradientIconWidget(Icons.restart_alt_rounded),
+                ),
               ),
               Expanded(
                 child: BlocBuilder<DeadlineCheckCubit, DeadlineCheckState>(
@@ -113,7 +117,10 @@ class _InputsCard extends StatelessWidget {
     );
   }
 
-  static String _number(double value, int decimals) => value.toStringAsFixed(decimals);
+  static String _number(double value, int decimals) =>
+      value.toStringAsFixed(decimals);
 
-  static String _compact(double value) => value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
+  static String _compact(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(1);
 }

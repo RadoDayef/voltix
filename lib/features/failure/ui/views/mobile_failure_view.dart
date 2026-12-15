@@ -10,7 +10,13 @@ class MobileFailureView extends StatelessWidget {
   final String? retryButtonText;
   final void Function()? onRetry;
 
-  const MobileFailureView({this.onRetry, required this.title, this.retryButtonText, required this.message, super.key});
+  const MobileFailureView({
+    this.onRetry,
+    required this.title,
+    this.retryButtonText,
+    required this.message,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +34,17 @@ class MobileFailureView extends StatelessWidget {
         Text(
           message,
           textAlign: .center,
-          style: theme.textTheme.bodyMedium!.copyWith(color: theme.colorScheme.onSurface.withAlpha(170)),
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurface.withAlpha(170),
+          ),
         ),
         if (onRetry != null && retryButtonText != null) ...[
           context.responsive(28).vGap,
-          FailureRetryButton(onRetry: onRetry!, text: retryButtonText!, width: context.responsive(context.screenWidth * 0.8)),
+          FailureRetryButton(
+            onRetry: onRetry!,
+            text: retryButtonText!,
+            width: context.responsive(context.screenWidth * 0.8),
+          ),
         ],
       ],
     );

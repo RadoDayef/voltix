@@ -33,13 +33,19 @@ class DeadlineSliderWidget extends StatelessWidget {
           children: [
             Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
             Container(
-              padding: .symmetric(horizontal: context.responsive(10), vertical: context.responsive(4)),
+              padding: .symmetric(
+                horizontal: context.responsive(10),
+                vertical: context.responsive(4),
+              ),
               decoration: BoxDecoration(
                 color: accent.withValues(alpha: 0.12),
                 borderRadius: .circular(8),
                 border: .all(color: accent.withValues(alpha: 0.35)),
               ),
-              child: Text(value, style: theme.textTheme.labelMedium?.copyWith(color: accent)),
+              child: Text(
+                value,
+                style: theme.textTheme.labelMedium?.copyWith(color: accent),
+              ),
             ),
           ],
         ),
@@ -53,7 +59,13 @@ class DeadlineSliderWidget extends StatelessWidget {
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
             overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
           ),
-          child: Slider(value: number.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged),
+          child: Slider(
+            value: number.clamp(min, max),
+            min: min,
+            max: max,
+            divisions: divisions,
+            onChanged: onChanged,
+          ),
         ),
         8.vGap,
       ],

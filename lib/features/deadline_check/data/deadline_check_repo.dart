@@ -17,7 +17,11 @@ class DeadlineCheckRepo {
   static const double minDeadline = 0.5;
   static const double maxDeadline = 30;
 
-  DeadlineCheckState state({required double shape, required double rate, required double deadline}) {
+  DeadlineCheckState state({
+    required double shape,
+    required double rate,
+    required double deadline,
+  }) {
     return DeadlineCheckState(
       shape: shape,
       rate: rate,
@@ -31,7 +35,11 @@ class DeadlineCheckRepo {
 
   static double gammaPdf(double x, double shape, double rate) {
     if (x <= 0 || shape <= 0 || rate <= 0) return 0;
-    final double logPdf = shape * math.log(rate) + (shape - 1) * math.log(x) - rate * x - lnGamma(shape);
+    final double logPdf =
+        shape * math.log(rate) +
+        (shape - 1) * math.log(x) -
+        rate * x -
+        lnGamma(shape);
     final double result = math.exp(logPdf);
     return result.isFinite ? result : 0;
   }
@@ -104,7 +112,8 @@ class DeadlineCheckRepo {
 
   /// Lanczos approximation, same coefficients used by the Math Lab.
   static double lnGamma(double n) {
-    if (n < 0.5) return math.log(math.pi / math.sin(math.pi * n)) - lnGamma(1 - n);
+    if (n < 0.5)
+      return math.log(math.pi / math.sin(math.pi * n)) - lnGamma(1 - n);
     const List<double> coefficients = [
       676.5203681218851,
       -1259.1392167224028,
@@ -121,6 +130,9 @@ class DeadlineCheckRepo {
       x += coefficients[i] / (z + i + 1);
     }
     final double t = z + coefficients.length - 0.5;
-    return 0.5 * math.log(2 * math.pi) + (z + 0.5) * math.log(t) - t + math.log(x);
+    return 0.5 * math.log(2 * math.pi) +
+        (z + 0.5) * math.log(t) -
+        t +
+        math.log(x);
   }
 }

@@ -18,8 +18,15 @@ class DefinitionWidget extends StatelessWidget {
           width: .infinity,
           alignment: .center,
           padding: .all(context.responsive(16)),
-          decoration: BoxDecoration(color: theme.colorScheme.surface, borderRadius: .circular(12)),
-          child: Math.tex(definition, mathStyle: .display, textStyle: TextStyle(fontSize: 18)),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface,
+            borderRadius: .circular(12),
+          ),
+          child: Math.tex(
+            definition,
+            mathStyle: .display,
+            textStyle: TextStyle(fontSize: 18),
+          ),
         ),
         context.responsive(12).vGap,
       ],

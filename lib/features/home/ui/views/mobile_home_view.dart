@@ -15,9 +15,27 @@ class MobileHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<CategoryModel> categories = [
-      CategoryModel(icon: Icons.electric_bolt_outlined, title: "Reality Check", route: AppRoutes.realityCheck.route, subTitle: "Who’s really better? Let the data decide", accent: AppColors.lime),
-      CategoryModel(icon: Icons.timer_outlined, title: "Deadline Check", route: AppRoutes.deadlineCheck.route, subTitle: "Will it finish before the clock runs out?", accent: AppColors.lime),
-      CategoryModel(icon: Icons.calculate_outlined, title: "Math Lab", route: AppRoutes.mathLab.route, subTitle: "Explore mathematics through visualization", accent: AppColors.secondary),
+      CategoryModel(
+        icon: Icons.electric_bolt_outlined,
+        title: "Reality Check",
+        route: AppRoutes.realityCheck.route,
+        subTitle: "Let the data decide",
+        accent: AppColors.lime,
+      ),
+      CategoryModel(
+        icon: Icons.timer_outlined,
+        title: "Deadline Check",
+        route: AppRoutes.deadlineCheck.route,
+        subTitle: "Will it finish before the clock runs out?",
+        accent: AppColors.lime,
+      ),
+      CategoryModel(
+        icon: Icons.calculate_outlined,
+        title: "Math Lab",
+        route: AppRoutes.mathLab.route,
+        subTitle: "Explore mathematics through visualization",
+        accent: AppColors.secondary,
+      ),
     ];
 
     return Scaffold(
@@ -38,7 +56,10 @@ class MobileHomeView extends StatelessWidget {
                   padding: .all(context.responsive(8)),
                   decoration: BoxDecoration(
                     borderRadius: .circular(context.responsive(12)),
-                    border: .all(color: AppColors.border, width: context.responsive(2)),
+                    border: .all(
+                      color: AppColors.border,
+                      width: context.responsive(2),
+                    ),
                   ),
                   child: Image.asset(ImageConstants.logo),
                 ),
@@ -47,7 +68,13 @@ class MobileHomeView extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      Row(children: [CategoryWidget(categories[0]), context.responsive(24).hGap, CategoryWidget(categories[1])]),
+                      Row(
+                        children: [
+                          CategoryWidget(categories[0]),
+                          context.responsive(24).hGap,
+                          CategoryWidget(categories[1]),
+                        ],
+                      ),
                       context.responsive(24).vGap,
                       Row(children: [CategoryWidget(categories[2])]),
                     ],

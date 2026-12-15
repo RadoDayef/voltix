@@ -6,10 +6,22 @@ class DesktopFailureView extends StatelessWidget {
   final String? retryButtonText;
   final void Function()? onRetry;
 
-  const DesktopFailureView({this.onRetry, required this.title, this.retryButtonText, required this.message, super.key});
+  const DesktopFailureView({
+    this.onRetry,
+    required this.title,
+    this.retryButtonText,
+    required this.message,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return FailureWideLayout(maxWidth: 1100, title: title, message: message, onRetry: onRetry, retryButtonText: retryButtonText);
+    return FailureWideLayout(
+      maxWidth: 1100,
+      title: title,
+      message: message,
+      onRetry: onRetry,
+      retryButtonText: retryButtonText,
+    );
   }
 }

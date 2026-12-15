@@ -7,6 +7,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: AppTheming(context).theme, debugShowCheckedModeBanner: false, onGenerateRoute: AppRouter.instance.onGenerateRoute);
+    return MaterialApp(
+      theme: AppTheming(context).theme,
+      debugShowCheckedModeBanner: false,
+      onGenerateRoute: AppRouter.instance.onGenerateRoute,
+    );
   }
 }

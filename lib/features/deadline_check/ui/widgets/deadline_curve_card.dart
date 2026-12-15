@@ -16,7 +16,10 @@ class DeadlineCurveCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final double maxX = math.max(state.deadline * 1.6, state.percentile95 * 1.15);
+    final double maxX = math.max(
+      state.deadline * 1.6,
+      state.percentile95 * 1.15,
+    );
 
     return Container(
       padding: .fromLTRB(16, 16, 16, 12),
@@ -31,7 +34,8 @@ class DeadlineCurveCard extends StatelessWidget {
           Text("Finish time", style: theme.textTheme.titleMedium),
           context.responsive(12).vGap,
           FunctionCurveWidget(
-            function: (x) => DeadlineCheckRepo.gammaPdf(x, state.shape, state.rate),
+            function: (x) =>
+                DeadlineCheckRepo.gammaPdf(x, state.shape, state.rate),
             maxX: maxX,
             selectedX: state.deadline,
             maxY: _maxPdf(maxX),
@@ -40,7 +44,9 @@ class DeadlineCurveCard extends StatelessWidget {
             markerX: state.deadline,
             markerColor: AppColors.secondary,
             showSelectedPoint: false,
-            labelStyle: theme.textTheme.labelSmall?.copyWith(color: AppColors.textMuted),
+            labelStyle: theme.textTheme.labelSmall?.copyWith(
+              color: AppColors.textMuted,
+            ),
           ),
         ],
       ),
@@ -50,7 +56,10 @@ class DeadlineCurveCard extends StatelessWidget {
   double _maxPdf(double maxX) {
     double highest = 0;
     for (int i = 1; i <= 120; i++) {
-      highest = math.max(highest, DeadlineCheckRepo.gammaPdf(maxX * i / 120, state.shape, state.rate));
+      highest = math.max(
+        highest,
+        DeadlineCheckRepo.gammaPdf(maxX * i / 120, state.shape, state.rate),
+      );
     }
     return highest > 0 ? highest * 1.15 : 1;
   }

@@ -32,7 +32,12 @@ class MobileMathLabView extends StatelessWidget {
                   builder: (context, index) {
                     return InkWell(
                       onTap: Navigator.of(context).pop,
-                      child: Icon(Icons.arrow_back_ios_new, color: index == 0 ? AppColors.secondary : AppColors.lime),
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        color: index == 0
+                            ? AppColors.secondary
+                            : AppColors.lime,
+                      ),
                     );
                   },
                 ),
@@ -40,16 +45,30 @@ class MobileMathLabView extends StatelessWidget {
                   builder: (context, index) {
                     return Row(
                       children: [
-                        TabBarWidget("Γ - Gamma", isSelected: index == 0, onTap: () => tabBarCubit.changeTab(0)),
+                        TabBarWidget(
+                          "Γ - Gamma",
+                          isSelected: index == 0,
+                          onTap: () => tabBarCubit.changeTab(0),
+                        ),
                         context.responsive(24).hGap,
-                        TabBarWidget("β - Beta", isSelected: index == 1, accent: AppColors.lime, onTap: () => tabBarCubit.changeTab(1)),
+                        TabBarWidget(
+                          "β - Beta",
+                          isSelected: index == 1,
+                          accent: AppColors.lime,
+                          onTap: () => tabBarCubit.changeTab(1),
+                        ),
                       ],
                     );
                   },
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(child: BlocBuilder<TabBarCubit, int>(builder: (context, index) => index == 0 ? GammaTabWidget() : BetaTabWidget())),
+                child: SingleChildScrollView(
+                  child: BlocBuilder<TabBarCubit, int>(
+                    builder: (context, index) =>
+                        index == 0 ? GammaTabWidget() : BetaTabWidget(),
+                  ),
+                ),
               ),
             ],
           ),

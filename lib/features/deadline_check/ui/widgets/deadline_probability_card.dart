@@ -40,16 +40,30 @@ class DeadlineProbabilityCard extends StatelessWidget {
           context.responsive(4).vGap,
           Row(
             children: [
-              Text("${state.probabilityPercent}%", style: theme.textTheme.headlineMedium?.copyWith(color: statusColor, fontWeight: .bold)),
+              Text(
+                "${state.probabilityPercent}%",
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: statusColor,
+                  fontWeight: .bold,
+                ),
+              ),
               context.responsive(12).hGap,
               Container(
-                padding: .symmetric(horizontal: context.responsive(8), vertical: context.responsive(3)),
+                padding: .symmetric(
+                  horizontal: context.responsive(8),
+                  vertical: context.responsive(3),
+                ),
                 decoration: BoxDecoration(
                   color: statusColor.withValues(alpha: 0.12),
                   borderRadius: .circular(8),
                   border: .all(color: statusColor.withValues(alpha: 0.35)),
                 ),
-                child: Text(_statusLabel(state.status), style: theme.textTheme.labelSmall?.copyWith(color: statusColor)),
+                child: Text(
+                  _statusLabel(state.status),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: statusColor,
+                  ),
+                ),
               ),
             ],
           ),

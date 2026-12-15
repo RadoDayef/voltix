@@ -7,33 +7,120 @@ class AppTypography {
 
   AppTypography(this.context);
 
-  TextStyle get titleLarge => TextStyle(fontSize: context.responsive(22), fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.3);
+  TextStyle get titleLarge => TextStyle(
+    height: 1.3,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(22),
+  );
 
-  TextStyle get headlineSmall => TextStyle(fontSize: context.responsive(24), fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.25);
+  TextStyle get headlineSmall => TextStyle(
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(24),
+  );
 
-  TextStyle get headlineMedium => TextStyle(fontSize: context.responsive(28), fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.25);
+  TextStyle get headlineMedium => TextStyle(
+    height: 1.25,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(28),
+  );
 
-  TextStyle get labelLarge => TextStyle(fontSize: context.responsive(14), fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.4, letterSpacing: 0.1);
+  TextStyle get labelLarge => TextStyle(
+    height: 1.4,
+    letterSpacing: 0.1,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(14),
+  );
 
-  TextStyle get bodyLarge => TextStyle(fontSize: context.responsive(16), fontWeight: FontWeight.w400, color: AppColors.textPrimary, height: 1.5, letterSpacing: 0.15);
+  TextStyle get bodyLarge => TextStyle(
+    height: 1.5,
+    letterSpacing: 0.15,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(16),
+  );
 
-  TextStyle get titleSmall => TextStyle(fontSize: context.responsive(14), fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.4, letterSpacing: 0.1);
+  TextStyle get titleSmall => TextStyle(
+    height: 1.4,
+    letterSpacing: 0.1,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(14),
+  );
 
-  TextStyle get titleMedium => TextStyle(fontSize: context.responsive(16), fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.4, letterSpacing: 0.15);
+  TextStyle get titleMedium => TextStyle(
+    height: 1.4,
+    letterSpacing: 0.15,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(16),
+  );
 
-  TextStyle get labelSmall => TextStyle(fontSize: context.responsive(11), fontWeight: FontWeight.w600, color: AppColors.textSecondary, height: 1.3, letterSpacing: 0.5);
+  TextStyle get labelSmall => TextStyle(
+    height: 1.3,
+    letterSpacing: 0.5,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textSecondary,
+    fontSize: context.responsive(11),
+  );
 
-  TextStyle get bodySmall => TextStyle(fontSize: context.responsive(12), fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.45, letterSpacing: 0.4);
+  TextStyle get bodySmall => TextStyle(
+    height: 1.45,
+    letterSpacing: 0.4,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textSecondary,
+    fontSize: context.responsive(12),
+  );
 
-  TextStyle get bodyMedium => TextStyle(fontSize: context.responsive(14), fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.5, letterSpacing: 0.25);
+  TextStyle get bodyMedium => TextStyle(
+    height: 1.5,
+    letterSpacing: 0.25,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textSecondary,
+    fontSize: context.responsive(14),
+  );
 
-  TextStyle get displaySmall => TextStyle(fontSize: context.responsive(36), fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.2, letterSpacing: -0.5);
+  TextStyle get displaySmall => TextStyle(
+    height: 1.2,
+    letterSpacing: -0.5,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(36),
+  );
 
-  TextStyle get labelMedium => TextStyle(fontSize: context.responsive(12), fontWeight: FontWeight.w600, color: AppColors.textSecondary, height: 1.3, letterSpacing: 0.5);
+  TextStyle get labelMedium => TextStyle(
+    height: 1.3,
+    letterSpacing: 0.5,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textSecondary,
+    fontSize: context.responsive(12),
+  );
 
-  TextStyle get displayMedium => TextStyle(fontSize: context.responsive(45), fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.15, letterSpacing: -1);
+  TextStyle get displayMedium => TextStyle(
+    height: 1.15,
+    letterSpacing: -1,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(45),
+  );
 
-  TextStyle get headlineLarge => TextStyle(fontSize: context.responsive(32), fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.2, letterSpacing: -0.5);
+  TextStyle get headlineLarge => TextStyle(
+    height: 1.2,
+    letterSpacing: -0.5,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(32),
+  );
 
-  TextStyle get displayLarge => TextStyle(fontSize: context.responsive(57), fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.12, letterSpacing: -1.5);
+  TextStyle get displayLarge => TextStyle(
+    height: 1.12,
+    letterSpacing: -1.5,
+    fontWeight: FontWeight.w700,
+    color: AppColors.textPrimary,
+    fontSize: context.responsive(57),
+  );
 }

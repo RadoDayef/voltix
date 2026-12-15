@@ -9,7 +9,13 @@ class TabBarWidget extends StatelessWidget {
   final void Function() onTap;
   final Color accent;
 
-  const TabBarWidget(this.title, {required this.onTap, required this.isSelected, this.accent = AppColors.secondary, super.key});
+  const TabBarWidget(
+    this.title, {
+    required this.onTap,
+    required this.isSelected,
+    this.accent = AppColors.secondary,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +33,17 @@ class TabBarWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: isSelected ? accent.withValues(alpha: 0.10) : null,
               borderRadius: .circular(context.responsive(12)),
-              border: .all(color: isSelected ? accent : AppColors.textPrimary, width: context.responsive(2)),
+              border: .all(
+                color: isSelected ? accent : AppColors.textPrimary,
+                width: context.responsive(2),
+              ),
             ),
-            child: Text(title, style: theme.textTheme.titleSmall!.copyWith(color: isSelected ? accent : AppColors.textPrimary)),
+            child: Text(
+              title,
+              style: theme.textTheme.titleSmall!.copyWith(
+                color: isSelected ? accent : AppColors.textPrimary,
+              ),
+            ),
           ),
         ),
       ),

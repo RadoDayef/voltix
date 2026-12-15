@@ -15,7 +15,10 @@ class FormulaTableWidget extends StatelessWidget {
     return Table(
       defaultVerticalAlignment: .middle,
       columnWidths: {0: FlexColumnWidth(0.5), 1: FlexColumnWidth(1)},
-      border: TableBorder.all(color: AppColors.border, borderRadius: .circular(context.responsive(12))),
+      border: TableBorder.all(
+        color: AppColors.border,
+        borderRadius: .circular(context.responsive(12)),
+      ),
       children: [
         TableRow(
           decoration: BoxDecoration(
@@ -26,13 +29,23 @@ class FormulaTableWidget extends StatelessWidget {
             Padding(
               padding: .all(context.responsive(8)),
               child: Center(
-                child: Text("Title", style: theme.textTheme.titleSmall!.copyWith(fontWeight: .bold)),
+                child: Text(
+                  "Title",
+                  style: theme.textTheme.titleSmall!.copyWith(
+                    fontWeight: .bold,
+                  ),
+                ),
               ),
             ),
             Padding(
               padding: .all(context.responsive(8)),
               child: Center(
-                child: Text("Formula", style: theme.textTheme.titleSmall!.copyWith(fontWeight: .bold)),
+                child: Text(
+                  "Formula",
+                  style: theme.textTheme.titleSmall!.copyWith(
+                    fontWeight: .bold,
+                  ),
+                ),
               ),
             ),
           ],
@@ -40,13 +53,19 @@ class FormulaTableWidget extends StatelessWidget {
         ...data.map(
           (formula) => TableRow(
             children: [
-              Padding(padding: .all(context.responsive(10)), child: Text(formula[0])),
+              Padding(
+                padding: .all(context.responsive(10)),
+                child: Text(formula[0]),
+              ),
               Padding(
                 padding: .all(context.responsive(10)),
                 child: Math.tex(
                   formula[1],
                   mathStyle: .text,
-                  textStyle: theme.textTheme.titleSmall!.copyWith(color: AppColors.textSecondary, fontWeight: .bold),
+                  textStyle: theme.textTheme.titleSmall!.copyWith(
+                    color: AppColors.textSecondary,
+                    fontWeight: .bold,
+                  ),
                 ),
               ),
             ],

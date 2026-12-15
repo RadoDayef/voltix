@@ -11,8 +11,14 @@ class RealityCheckRepo {
     final Random random = Random(7);
     int wins = 0;
     for (int i = 0; i < _samples; i++) {
-      final double firstSample = random.beta(first.likesWithPrior, first.dislikesWithPrior);
-      final double secondSample = random.beta(second.likesWithPrior, second.dislikesWithPrior);
+      final double firstSample = random.beta(
+        first.likesWithPrior,
+        first.dislikesWithPrior,
+      );
+      final double secondSample = random.beta(
+        second.likesWithPrior,
+        second.dislikesWithPrior,
+      );
       if (firstSample > secondSample) wins++;
     }
     return wins / _samples;

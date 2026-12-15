@@ -10,7 +10,8 @@ part 'math_lab_beta_calculator_state.dart';
 class MathLabBetaCalculatorCubit extends Cubit<MathLabBetaCalculatorState> {
   final MathLabRepo _repo;
 
-  MathLabBetaCalculatorCubit(this._repo) : super(MathLabBetaCalculatorState.initial());
+  MathLabBetaCalculatorCubit(this._repo)
+    : super(MathLabBetaCalculatorState.initial());
   final TextEditingController mController = TextEditingController();
   final TextEditingController nController = TextEditingController();
 
@@ -22,7 +23,13 @@ class MathLabBetaCalculatorCubit extends Cubit<MathLabBetaCalculatorState> {
 
   void calculate() async {
     emit(MathLabBetaCalculatorState.loading());
-    ApiResult<double> result = await _repo.calculateBeta(mController.text, nController.text);
-    result.when(success: (data) => emit(MathLabBetaCalculatorState.success(data)), failure: (message) => emit(MathLabBetaCalculatorState.failure(message)));
+    ApiResult<double> result = await _repo.calculateBeta(
+      mController.text,
+      nController.text,
+    );
+    result.when(
+      success: (data) => emit(MathLabBetaCalculatorState.success(data)),
+      failure: (message) => emit(MathLabBetaCalculatorState.failure(message)),
+    );
   }
 }

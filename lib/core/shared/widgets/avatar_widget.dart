@@ -23,8 +23,13 @@ class AvatarWidget extends StatelessWidget {
         borderRadius: .circular(context.responsive(999)),
         child: CachedNetworkImage(
           imageUrl: image,
-          placeholder: (_, _) => Center(child: context.responsive(size * 0.25).loading),
-          errorWidget: (_, _, _) => Icon(Icons.image_not_supported_rounded, color: theme.colorScheme.secondary, size: context.responsive(size * 0.5)),
+          placeholder: (_, _) =>
+              Center(child: context.responsive(size * 0.25).loading),
+          errorWidget: (_, _, _) => Icon(
+            Icons.image_not_supported_rounded,
+            color: theme.colorScheme.secondary,
+            size: context.responsive(size * 0.5),
+          ),
         ),
       ),
     );

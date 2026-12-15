@@ -5,7 +5,9 @@ import 'package:voltix/features/reality_check/data/reality_check_repo.dart';
 import 'package:voltix/features/reality_check/logic/reality_check_cubit/reality_check_state.dart';
 
 class RealityCheckCubit extends Cubit<RealityCheckState> {
-  RealityCheckCubit(RealityCheckRepo repo) : _repo = repo, super(repo.stateFor(_first, _second));
+  RealityCheckCubit(RealityCheckRepo repo)
+    : _repo = repo,
+      super(repo.stateFor(_first, _second));
 
   final RealityCheckRepo _repo;
 
@@ -21,12 +23,21 @@ class RealityCheckCubit extends Cubit<RealityCheckState> {
   void _vote({required bool first, required bool like}) {
     final Product product = first ? state.first : state.second;
     final Product changed = like ? product.like() : product.dislike();
-    emit(_repo.stateFor(first ? changed : state.first, first ? state.second : changed));
+    emit(
+      _repo.stateFor(
+        first ? changed : state.first,
+        first ? state.second : changed,
+      ),
+    );
   }
 }
 
 extension _RealityCheckRepoExtensions on RealityCheckRepo {
   RealityCheckState stateFor(Product first, Product second) {
-    return RealityCheckState(first: first, second: second, probabilityFirst: probabilityFirstIsBetter(first, second));
+    return RealityCheckState(
+      first: first,
+      second: second,
+      probabilityFirst: probabilityFirstIsBetter(first, second),
+    );
   }
 }

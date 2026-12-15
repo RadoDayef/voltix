@@ -31,7 +31,9 @@ class BetaGraphWidget extends StatelessWidget {
               maxX: math.max(8.0, selectedX * 1.1),
               selectedX: selectedX,
               accent: AppColors.lime,
-              labelStyle: theme.textTheme.labelSmall?.copyWith(color: AppColors.textMuted),
+              labelStyle: theme.textTheme.labelSmall?.copyWith(
+                color: AppColors.textMuted,
+              ),
             ),
     );
   }

@@ -11,7 +11,9 @@ extension NumExtensions on num {
   SizedBox get squareGap => SizedBox(width: toDouble(), height: toDouble());
 
   /// Percent
-  String toPercent([int fractionDigits = 0]) => '${(this * 100).toStringAsFixed(fractionDigits)}%';
+  String toPercent([int fractionDigits = 0]) {
+    return '${(this * 100).toStringAsFixed(fractionDigits)}%';
+  }
 
   int get percentRounded => (this * 100).round();
 
@@ -25,5 +27,10 @@ extension NumExtensions on num {
   Duration get ms => Duration(milliseconds: toInt());
 
   /// Loading
-  Widget get loading => LoadingAnimationWidget.staggeredDotsWave(color: AppColors.secondary, size: toDouble());
+  Widget get loading {
+    return LoadingAnimationWidget.staggeredDotsWave(
+      color: AppColors.secondary,
+      size: toDouble(),
+    );
+  }
 }

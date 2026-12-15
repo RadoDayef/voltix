@@ -7,7 +7,13 @@ import 'package:voltix/core/extensions/num_extensions.dart';
 import 'package:voltix/features/reality_check/data/models/product.dart';
 
 class VerdictCardWidget extends StatelessWidget {
-  const VerdictCardWidget({required this.first, required this.second, required this.probabilityFirst, required this.verdict, super.key});
+  const VerdictCardWidget({
+    required this.first,
+    required this.second,
+    required this.probabilityFirst,
+    required this.verdict,
+    super.key,
+  });
 
   final Product first;
   final Product second;
@@ -20,7 +26,10 @@ class VerdictCardWidget extends StatelessWidget {
     final int firstPercent = probabilityFirst.percentRounded;
     return Container(
       padding: .all(context.responsive(16)),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: .circular(context.responsive(20))),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: .circular(context.responsive(20)),
+      ),
       child: Column(
         crossAxisAlignment: .start,
         children: [
@@ -39,7 +48,12 @@ class VerdictCardWidget extends StatelessWidget {
                     child: Container(
                       color: first.color,
                       alignment: .center,
-                      child: Text("A  ${probabilityFirst.toPercent()}", style: theme.textTheme.labelLarge?.copyWith(color: AppColors.primary)),
+                      child: Text(
+                        "A  ${probabilityFirst.toPercent()}",
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                   ),
                   Expanded(
@@ -47,7 +61,12 @@ class VerdictCardWidget extends StatelessWidget {
                     child: Container(
                       color: second.color,
                       alignment: .center,
-                      child: Text("B  ${100 - firstPercent}%", style: theme.textTheme.labelLarge?.copyWith(color: AppColors.primary)),
+                      child: Text(
+                        "B  ${100 - firstPercent}%",
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -55,7 +74,10 @@ class VerdictCardWidget extends StatelessWidget {
             ),
           ),
           context.responsive(8).vGap,
-          Text("Chance that each product is truly the better one", style: theme.textTheme.bodySmall),
+          Text(
+            "Chance that each product is truly the better one",
+            style: theme.textTheme.bodySmall,
+          ),
         ],
       ),
     );

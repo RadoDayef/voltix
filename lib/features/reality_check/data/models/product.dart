@@ -23,8 +23,16 @@ extension ProductExtensions on Product {
 
   (double, double) get range {
     final double center = estimate;
-    final double spread = sqrt(likesWithPrior * dislikesWithPrior / (pow(likesWithPrior + dislikesWithPrior, 2) * (likesWithPrior + dislikesWithPrior + 1)));
-    return ((center - 1.96 * spread).clamp(0.0, 1.0), (center + 1.96 * spread).clamp(0.0, 1.0));
+    final double spread = sqrt(
+      likesWithPrior *
+          dislikesWithPrior /
+          (pow(likesWithPrior + dislikesWithPrior, 2) *
+              (likesWithPrior + dislikesWithPrior + 1)),
+    );
+    return (
+      (center - 1.96 * spread).clamp(0.0, 1.0),
+      (center + 1.96 * spread).clamp(0.0, 1.0),
+    );
   }
 
   Product like() => Product(name, likes + 1, dislikes, color);

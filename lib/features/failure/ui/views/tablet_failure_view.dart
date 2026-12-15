@@ -6,10 +6,22 @@ class TabletFailureView extends StatelessWidget {
   final String? retryButtonText;
   final void Function()? onRetry;
 
-  const TabletFailureView({this.onRetry, required this.title, this.retryButtonText, required this.message, super.key});
+  const TabletFailureView({
+    this.onRetry,
+    required this.title,
+    this.retryButtonText,
+    required this.message,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return FailureWideLayout(maxWidth: 900, title: title, message: message, onRetry: onRetry, retryButtonText: retryButtonText);
+    return FailureWideLayout(
+      maxWidth: 900,
+      title: title,
+      message: message,
+      onRetry: onRetry,
+      retryButtonText: retryButtonText,
+    );
   }
 }

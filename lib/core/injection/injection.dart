@@ -19,15 +19,27 @@ class Injection {
     /// Repos
     getIt.registerLazySingleton<SplashRepo>(() => SplashRepo());
     getIt.registerLazySingleton<MathLabRepo>(() => MathLabRepo());
-    getIt.registerLazySingleton<RealityCheckRepo>(() => const RealityCheckRepo());
-    getIt.registerLazySingleton<DeadlineCheckRepo>(() => const DeadlineCheckRepo());
+    getIt.registerLazySingleton<RealityCheckRepo>(
+      () => const RealityCheckRepo(),
+    );
+    getIt.registerLazySingleton<DeadlineCheckRepo>(
+      () => const DeadlineCheckRepo(),
+    );
 
     /// Cubits
     getIt.registerFactory<TabBarCubit>(() => TabBarCubit());
     getIt.registerFactory<SplashCubit>(() => SplashCubit(getIt<SplashRepo>()));
-    getIt.registerFactory<MathLabBetaCalculatorCubit>(() => MathLabBetaCalculatorCubit(getIt<MathLabRepo>()));
-    getIt.registerFactory<MathLabGammaCalculatorCubit>(() => MathLabGammaCalculatorCubit(getIt<MathLabRepo>()));
-    getIt.registerFactory<RealityCheckCubit>(() => RealityCheckCubit(getIt<RealityCheckRepo>()));
-    getIt.registerFactory<DeadlineCheckCubit>(() => DeadlineCheckCubit(getIt<DeadlineCheckRepo>()));
+    getIt.registerFactory<RealityCheckCubit>(
+      () => RealityCheckCubit(getIt<RealityCheckRepo>()),
+    );
+    getIt.registerFactory<DeadlineCheckCubit>(
+      () => DeadlineCheckCubit(getIt<DeadlineCheckRepo>()),
+    );
+    getIt.registerFactory<MathLabBetaCalculatorCubit>(
+      () => MathLabBetaCalculatorCubit(getIt<MathLabRepo>()),
+    );
+    getIt.registerFactory<MathLabGammaCalculatorCubit>(
+      () => MathLabGammaCalculatorCubit(getIt<MathLabRepo>()),
+    );
   }
 }

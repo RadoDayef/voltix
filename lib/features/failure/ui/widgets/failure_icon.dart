@@ -17,9 +17,18 @@ class FailureIcon extends StatelessWidget {
         color: theme.colorScheme.error.withAlpha(16),
         border: .all(color: theme.colorScheme.error.withAlpha(90)),
       ),
-      child: Icon(Icons.close_rounded, size: context.responsive(50), color: theme.colorScheme.error),
+      child: Icon(
+        Icons.close_rounded,
+        size: context.responsive(50),
+        color: theme.colorScheme.error,
+      ),
     );
     if (size == null) return bubble;
-    return Container(width: context.responsive(size!), height: context.responsive(size!), margin: .all(25), child: bubble);
+    return Container(
+      width: context.responsive(size!),
+      height: context.responsive(size!),
+      margin: .all(25),
+      child: bubble,
+    );
   }
 }

@@ -5,7 +5,12 @@ class FailureRetryButton extends StatelessWidget {
   final double width;
   final void Function() onRetry;
 
-  const FailureRetryButton({required this.text, required this.width, required this.onRetry, super.key});
+  const FailureRetryButton({
+    required this.text,
+    required this.width,
+    required this.onRetry,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

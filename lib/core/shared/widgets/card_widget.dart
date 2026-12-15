@@ -11,7 +11,15 @@ class CardWidget extends StatelessWidget {
   final Widget? leading;
   final void Function()? onOpen;
 
-  const CardWidget({this.onOpen, this.leading, this.subtitle, required this.icon, required this.title, required this.child, super.key});
+  const CardWidget({
+    this.onOpen,
+    this.leading,
+    this.subtitle,
+    required this.icon,
+    required this.title,
+    required this.child,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +43,22 @@ class CardWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: .start,
                   children: [
-                    Text(title, style: theme.textTheme.titleMedium!.copyWith(fontWeight: .bold)),
-                    if (subtitle != null) Text(subtitle!, style: theme.textTheme.bodySmall),
+                    Text(
+                      title,
+                      style: theme.textTheme.titleMedium!.copyWith(
+                        fontWeight: .bold,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(subtitle!, style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
-              if (onOpen != null) IconButton(onPressed: onOpen, icon: Icon(Icons.open_in_new_rounded, size: 18)),
+              if (onOpen != null)
+                IconButton(
+                  onPressed: onOpen,
+                  icon: Icon(Icons.open_in_new_rounded, size: 18),
+                ),
               leading ?? 0.squareGap,
             ],
           ),

@@ -11,7 +11,14 @@ class FailureWideLayout extends StatelessWidget {
   final void Function()? onRetry;
   final String? retryButtonText;
 
-  const FailureWideLayout({required this.maxWidth, required this.title, required this.message, this.onRetry, this.retryButtonText, super.key});
+  const FailureWideLayout({
+    this.onRetry,
+    required this.title,
+    this.retryButtonText,
+    required this.message,
+    required this.maxWidth,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +28,10 @@ class FailureWideLayout extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Padding(
-          padding: .symmetric(vertical: context.responsive(48), horizontal: context.responsive(24)),
+          padding: .symmetric(
+            vertical: context.responsive(48),
+            horizontal: context.responsive(24),
+          ),
           child: IntrinsicHeight(
             child: Row(
               children: [
@@ -37,7 +47,11 @@ class FailureWideLayout extends StatelessWidget {
                 ),
                 SizedBox(
                   height: context.responsive(200),
-                  child: VerticalDivider(width: 100, thickness: 1, color: theme.dividerColor),
+                  child: VerticalDivider(
+                    width: 100,
+                    thickness: 1,
+                    color: theme.dividerColor,
+                  ),
                 ),
                 Expanded(
                   flex: 6,
@@ -47,8 +61,20 @@ class FailureWideLayout extends StatelessWidget {
                     children: [
                       Text(title, style: theme.textTheme.titleMedium),
                       context.responsive(12).vGap,
-                      Text(message, style: theme.textTheme.bodyLarge!.copyWith(color: theme.colorScheme.onPrimary.withAlpha(200))),
-                      if (onRetry != null && retryButtonText != null) ...[context.responsive(28).vGap, FailureRetryButton(onRetry: onRetry!, text: retryButtonText!, width: .infinity)],
+                      Text(
+                        message,
+                        style: theme.textTheme.bodyLarge!.copyWith(
+                          color: theme.colorScheme.onPrimary.withAlpha(200),
+                        ),
+                      ),
+                      if (onRetry != null && retryButtonText != null) ...[
+                        context.responsive(28).vGap,
+                        FailureRetryButton(
+                          onRetry: onRetry!,
+                          text: retryButtonText!,
+                          width: .infinity,
+                        ),
+                      ],
                     ],
                   ),
                 ),

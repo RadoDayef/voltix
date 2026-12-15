@@ -16,20 +16,32 @@ class GammaTabWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final MathLabGammaCalculatorCubit cubit = context.read<MathLabGammaCalculatorCubit>();
+    final MathLabGammaCalculatorCubit cubit = context
+        .read<MathLabGammaCalculatorCubit>();
     final ThemeData theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: .start,
       children: [
-        Text("Gamma Function (Γ)", style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold)),
+        Text(
+          "Gamma Function (Γ)",
+          style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold),
+        ),
         8.vGap,
-        Text("The Gamma function extends the idea of factorial to non-integer and complex numbers.", textAlign: .justify),
+        Text(
+          "The Gamma function extends the idea of factorial to non-integer and complex numbers.",
+          textAlign: .justify,
+        ),
         context.responsive(12).vGap,
         DefinitionWidget(r'\Gamma(n)=\int_0^\infty x^{n-1}e^{-x}\,dx'),
         FormulaTableWidget(AppConstants.gammaFormulas),
         Divider(height: context.responsive(50)),
-        Text("Calculator", style: theme.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          "Calculator",
+          style: theme.textTheme.titleLarge!.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         context.responsive(8).vGap,
         BlocBuilder<MathLabGammaCalculatorCubit, MathLabGammaCalculatorState>(
           builder: (context, state) {
@@ -44,13 +56,22 @@ class GammaTabWidget extends StatelessWidget {
                         cursorColor: AppColors.textSecondary,
                         onTapOutside: (_) => FocusScope.of(context).unfocus(),
                         decoration: InputDecoration(hintText: "e.g. 5 or 2.5"),
-                        keyboardType: .numberWithOptions(decimal: true, signed: true),
+                        keyboardType: .numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                       ),
                     ),
                     context.responsive(24).hGap,
-                    ButtonWidget(onTap: cubit.reset, child: Icon(Icons.refresh)),
+                    ButtonWidget(
+                      onTap: cubit.reset,
+                      child: Icon(Icons.refresh),
+                    ),
                     context.responsive(24).hGap,
-                    ButtonWidget(onTap: cubit.calculate, child: Icon(Icons.send)),
+                    ButtonWidget(
+                      onTap: cubit.calculate,
+                      child: Icon(Icons.send),
+                    ),
                   ],
                 ),
                 context.responsive(12).vGap,
@@ -58,7 +79,10 @@ class GammaTabWidget extends StatelessWidget {
                   initial: () => 0.squareGap,
                   loading: () => Center(child: context.responsive(24).loading),
                   failure: (message) => Center(
-                    child: Text(message, style: TextStyle(color: theme.colorScheme.error)),
+                    child: Text(
+                      message,
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
                   ),
                   success: (result) => Column(
                     crossAxisAlignment: .start,
@@ -69,18 +93,35 @@ class GammaTabWidget extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.surface,
                           borderRadius: .circular(16),
-                          border: .all(color: AppColors.secondary.withValues(alpha: 0.35)),
+                          border: .all(
+                            color: AppColors.secondary.withValues(alpha: 0.35),
+                          ),
                         ),
                         child: Column(
                           children: [
-                            Math.tex(r'\Gamma(' + cubit.nController.text + r')', mathStyle: .display),
+                            Math.tex(
+                              r'\Gamma(' + cubit.nController.text + r')',
+                              mathStyle: .display,
+                            ),
                             context.responsive(12).vGap,
-                            Text(result.toStringAsPrecision(4), style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
+                            Text(
+                              result.toStringAsPrecision(4),
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ],
                         ),
                       ),
                       context.responsive(12).vGap,
-                      GammaGraphWidget(state.whenOrNull(success: (_) => double.tryParse(cubit.nController.text)) ?? 8.0, state.whenOrNull(success: (result) => result) ?? 8.0),
+                      GammaGraphWidget(
+                        state.whenOrNull(
+                              success: (_) =>
+                                  double.tryParse(cubit.nController.text),
+                            ) ??
+                            8.0,
+                        state.whenOrNull(success: (result) => result) ?? 8.0,
+                      ),
                     ],
                   ),
                 ),

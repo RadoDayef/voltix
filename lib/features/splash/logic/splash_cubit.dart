@@ -16,6 +16,9 @@ class SplashCubit extends Cubit<SplashState> {
   void getData() async {
     emit(SplashState.loading());
     ApiResult<void> result = await _repo.getData();
-    result.when(success: (_) => emit(SplashState.success()), failure: (message) => emit(SplashState.failure(message)));
+    result.when(
+      success: (_) => emit(SplashState.success()),
+      failure: (message) => emit(SplashState.failure(message)),
+    );
   }
 }

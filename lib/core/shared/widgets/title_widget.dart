@@ -7,13 +7,21 @@ class TitleWidget extends StatelessWidget {
   final TextAlign align;
   final TextStyle? style;
 
-  const TitleWidget({this.title, this.style, this.align = .center, this.isFailure = false, super.key});
+  const TitleWidget({
+    this.title,
+    this.style,
+    this.align = .center,
+    this.isFailure = false,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final Gradient gradient = isFailure
-        ? LinearGradient(colors: [theme.colorScheme.onPrimary, theme.colorScheme.error])
+        ? LinearGradient(
+            colors: [theme.colorScheme.onPrimary, theme.colorScheme.error],
+          )
         : AppColors.brandGradient;
 
     return ShaderMask(
@@ -23,7 +31,12 @@ class TitleWidget extends StatelessWidget {
         maxLines: 1,
         textAlign: align,
         overflow: .ellipsis,
-        style: (style ?? theme.textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.w700)).copyWith(color: Colors.white),
+        style:
+            (style ??
+                    theme.textTheme.headlineMedium!.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ))
+                .copyWith(color: Colors.white),
       ),
     );
   }

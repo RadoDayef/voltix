@@ -10,7 +10,8 @@ part 'math_lab_gamma_calculator_state.dart';
 class MathLabGammaCalculatorCubit extends Cubit<MathLabGammaCalculatorState> {
   final MathLabRepo _repo;
 
-  MathLabGammaCalculatorCubit(this._repo) : super(MathLabGammaCalculatorState.initial());
+  MathLabGammaCalculatorCubit(this._repo)
+    : super(MathLabGammaCalculatorState.initial());
 
   final TextEditingController nController = TextEditingController();
 
@@ -22,6 +23,9 @@ class MathLabGammaCalculatorCubit extends Cubit<MathLabGammaCalculatorState> {
   void calculate() async {
     emit(MathLabGammaCalculatorState.loading());
     ApiResult<double> result = await _repo.calculateGamma(nController.text);
-    result.when(success: (data) => emit(MathLabGammaCalculatorState.success(data)), failure: (message) => emit(MathLabGammaCalculatorState.failure(message)));
+    result.when(
+      success: (data) => emit(MathLabGammaCalculatorState.success(data)),
+      failure: (message) => emit(MathLabGammaCalculatorState.failure(message)),
+    );
   }
 }

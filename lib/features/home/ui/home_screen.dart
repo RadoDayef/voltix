@@ -10,8 +10,15 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveLayout(
       mobile: MobileHomeView(),
-      tablet: FailureScreen(title: "Not Supported", message: "The screen you're trying to access doesn't support Tablet preview"),
-      desktop: FailureScreen(title: "Not Supported", message: "The screen you're trying to access doesn't support Desktop preview"),
+      tablet: FailureScreen(
+        title: "Not Supported",
+        message:
+            "The screen you're trying to access doesn't support Tablet preview",
+      ),
+      desktop: FailureScreen(
+        title: "Not Supported",
+        message: "The screen you're trying to access doesn't support Desktop preview",
+      ),
     );
   }
 }

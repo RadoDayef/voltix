@@ -18,5 +18,9 @@ class AppColors {
   static const Color textSecondary = Color(0xFF8B949E);
   static const Color surfaceVariant = Color(0xFF21262D);
 
-  static const LinearGradient brandGradient = LinearGradient(begin: Alignment.centerLeft, end: Alignment.centerRight, colors: [secondary, lime]);
+  static const LinearGradient brandGradient = LinearGradient(
+    colors: [secondary, lime],
+    end: Alignment.centerRight,
+    begin: Alignment.centerLeft,
+  );
 }

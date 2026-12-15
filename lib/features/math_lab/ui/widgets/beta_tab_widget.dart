@@ -22,14 +22,25 @@ class BetaTabWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        Text("Beta Function (β)", style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold)),
+        Text(
+          "Beta Function (β)",
+          style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold),
+        ),
         8.vGap,
-        Text("The Beta function is a special function related to Gamma, used in probability and statistics.", textAlign: .justify),
+        Text(
+          "The Beta function is a special function related to Gamma, used in probability and statistics.",
+          textAlign: .justify,
+        ),
         context.responsive(12).vGap,
-        ...AppConstants.betaDefinitions.map((definition) => DefinitionWidget(definition)),
+        ...AppConstants.betaDefinitions.map(
+          (definition) => DefinitionWidget(definition),
+        ),
         FormulaTableWidget(AppConstants.betaFormulas),
         Divider(height: context.responsive(50)),
-        Text("Calculator", style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold)),
+        Text(
+          "Calculator",
+          style: theme.textTheme.titleLarge!.copyWith(fontWeight: .bold),
+        ),
         context.responsive(8).vGap,
         BlocBuilder<MathLabBetaCalculatorCubit, MathLabBetaCalculatorState>(
           builder: (context, state) {
@@ -43,7 +54,10 @@ class BetaTabWidget extends StatelessWidget {
                         controller: cubit.mController,
                         cursorColor: AppColors.textSecondary,
                         onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                        keyboardType: .numberWithOptions(decimal: true, signed: true),
+                        keyboardType: .numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                         decoration: InputDecoration(hintText: "e.g. 5"),
                       ),
                     ),
@@ -53,14 +67,23 @@ class BetaTabWidget extends StatelessWidget {
                         controller: cubit.nController,
                         cursorColor: AppColors.textSecondary,
                         onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                        keyboardType: .numberWithOptions(decimal: true, signed: true),
+                        keyboardType: .numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                         decoration: InputDecoration(hintText: "e.g. 5"),
                       ),
                     ),
                     context.responsive(24).hGap,
-                    ButtonWidget(onTap: cubit.reset, child: Icon(Icons.refresh)),
+                    ButtonWidget(
+                      onTap: cubit.reset,
+                      child: Icon(Icons.refresh),
+                    ),
                     context.responsive(24).hGap,
-                    ButtonWidget(onTap: cubit.calculate, child: Icon(Icons.send)),
+                    ButtonWidget(
+                      onTap: cubit.calculate,
+                      child: Icon(Icons.send),
+                    ),
                   ],
                 ),
                 context.responsive(12).vGap,
@@ -68,7 +91,10 @@ class BetaTabWidget extends StatelessWidget {
                   initial: () => 0.squareGap,
                   loading: () => Center(child: context.responsive(24).loading),
                   failure: (message) => Center(
-                    child: Text(message, style: TextStyle(color: theme.colorScheme.error)),
+                    child: Text(
+                      message,
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
                   ),
                   success: (result) => Column(
                     crossAxisAlignment: .start,
@@ -79,22 +105,32 @@ class BetaTabWidget extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.surface,
                           borderRadius: .circular(16),
-                          border: .all(color: AppColors.lime.withValues(alpha: 0.35)),
+                          border: .all(
+                            color: AppColors.lime.withValues(alpha: 0.35),
+                          ),
                         ),
                         child: Column(
                           children: [
-                            Math.tex("${r'β('}${cubit.mController.text}, ${cubit.nController.text})", mathStyle: .display),
+                            Math.tex(
+                              "${r'β('}${cubit.mController.text}, ${cubit.nController.text})",
+                              mathStyle: .display,
+                            ),
                             context.responsive(12).vGap,
                             Text(
                               result.toStringAsPrecision(4),
-                              style: theme.textTheme.headlineMedium?.copyWith(fontWeight: .bold),
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: .bold,
+                              ),
                               textAlign: .center,
                             ),
                           ],
                         ),
                       ),
                       context.responsive(12).vGap,
-                      BetaGraphWidget(double.tryParse(cubit.nController.text) ?? 8.0, double.tryParse(cubit.mController.text) ?? 8.0),
+                      BetaGraphWidget(
+                        double.tryParse(cubit.nController.text) ?? 8.0,
+                        double.tryParse(cubit.mController.text) ?? 8.0,
+                      ),
                     ],
                   ),
                 ),

@@ -3,7 +3,11 @@ import 'dart:math';
 import 'package:voltix/features/reality_check/data/models/product.dart';
 
 class RealityCheckState {
-  const RealityCheckState({required this.first, required this.second, required this.probabilityFirst});
+  const RealityCheckState({
+    required this.first,
+    required this.second,
+    required this.probabilityFirst,
+  });
 
   final Product first;
   final Product second;
